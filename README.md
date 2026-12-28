@@ -292,7 +292,7 @@ will be added here once it is live. Commercial licence, 30-day money-back guaran
 
 ## The series
 
-Six UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every
+Seven UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every
 number measured by `XCTMetric` on real Apple tooling, `$2.90` each on Gumroad, the first
 three also on Codester at `$15`:
 
@@ -304,6 +304,7 @@ three also on Codester at `$15`:
 | **SyncQueueKit** | Offline-first write queue for iOS REST apps: WAL durability, idempotent replay, coalescing, backoff and 409 conflicts. | [Gumroad](https://stephencolor.gumroad.com/l/swift-sync-queue-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit) |
 | **VoiceSessionKit** *(this kit)* | Real-time voice session engine for iOS: session state machine, barge-in policies, zero-allocation PCM ring buffer, vDSP spectrum, energy VAD and UIKit controls. | [Gumroad](https://stephencolor.gumroad.com/l/swift-voice-session-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit) |
 | **ResumableUploadKit** | Resumable uploads that survive the network and the app being killed: actor coordinator with stale-result rejection, streaming chunk SHA-256/MD5/CRC-32, adaptive part sizing, dual-slot crash-safe manifests and a UIKit progress center. | [Gumroad](https://stephencolor.gumroad.com/l/swift-resumable-upload-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit) |
+| **SheetPhysicsKit** | Physics-driven bottom sheets: closed-form spring, rubber band with exact inverse, UIScrollView-style projection and `snapBias`, generation-tokened state machine, nested-scroll arbiter, keyboard + intrinsic detents, Reduce Motion / VoiceOver and a pure-UIKit presentation layer. | [Gumroad](https://stephencolor.gumroad.com/l/swift-sheet-physics-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit) |
 
 ## Licence
 
