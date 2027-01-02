@@ -280,6 +280,35 @@ swift-voice-session-kit/
   README.md · README_ZH.md · CHANGELOG.md · LICENSE-COMMERCIAL.md
 ```
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 237 XCTest cases: 237 passed, 0 skipped, 0 failing.** Codemagic `mac_mini_m2`, Xcode 27.2, iOS Simulator, build `6b2cf0c598ad22ea65eda7d4` (commit `2796650`), strict concurrency + warnings as errors — 0 Swift warnings.
+- **Real bugs found after the suite was green: 3** — state machine · audio.
+- **From the bug log (quoted from the audit record):**
+
+> The state machine allowed paused → listening and lacked paused → interrupted; MockPCMGenerator.reset() reset the phase but not the noise state; a cancelled token was still honoured by the mock engine.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 2,133 tests and 45 real bugs across the ten Swift/UIKit kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **Kit-specific technical boundaries are listed under Honest boundaries above** (`AVAudioSessionManager` is compile-checked only, demo not compiled in CI, mockup/diagram assets, Debug simulator benchmarks).
+- **This repository is the showcase, not the product.** It contains README, licence, diagrams and screenshots; the full Swift package source (23 Swift files), the 237-test XCTest suite (12 test files) and `Examples/VoiceSessionDemo` ship in the paid ZIP. No `.swift` files live here.
+- **Stack:** pure Swift / UIKit, iOS 15+, Swift 5.9+; no third-party dependencies, no SwiftUI.
+- **It is a session engine and UIKit layer, not a speech recogniser:** implement `VoiceEngine` for STT partials/finals and TTS playback level/finished; `MockVoiceEngine` + `MockPCMGenerator` cover the tests and the demo offline.
+- **Simulator numbers only:** every test and `XCTMetric` figure was produced on the iOS Simulator (Debug `-Onone` build on the CI machine), not on a physical device.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the Swift package source (23 Swift files), the 237-test XCTest suite (12 test files), `Examples/VoiceSessionDemo` (8 Swift sources, its own Xcode project), the English + Chinese README, `CHANGELOG.md` and the commercial licence. This repository shows the README, diagrams and screenshots — there is no source code here.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: use the source in an unlimited number of apps you build or build for clients, modify it and ship compiled apps closed source. Reselling or redistributing the source is not allowed. Full terms: `LICENSE.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Swift/UIKit kits for **$19.90** in the [Swift/UIKit 10-in-1 Bundle](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit-bundle) (vs $29.00 individually · save $9.10 / 31% · 2,133 tests: 2,130 passed, 3 skipped, 0 failures, 0 warnings · 30-day refund).
+
 ## Getting it
 
 The full source, the test suite and the demo app are on Gumroad — one-time purchase,
@@ -287,8 +316,7 @@ commercial licence:
 
 **[VoiceSessionKit for iOS — Real-Time Voice Session Engine + UIKit](https://stephencolor.gumroad.com/l/swift-voice-session-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit)** — **$2.90**
 
-A **Codester** listing at **$15** is being prepared (manual submission pending); the link
-will be added here once it is live. Commercial licence, 30-day money-back guarantee.
+Commercial licence, 30-day money-back guarantee.
 
 ## The series
 

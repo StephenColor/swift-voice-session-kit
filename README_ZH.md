@@ -174,13 +174,42 @@ swift-voice-session-kit/
   README.md · README_ZH.md · CHANGELOG.md · LICENSE-COMMERCIAL.md
 ```
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 237 项测试：通过 237、跳过 0、失败 0。** Codemagic `mac_mini_m2`、Xcode 27.2、iOS 模拟器、build `6b2cf0c598ad22ea65eda7d4`（commit `2796650`）、严格并发 + 警告即错误 —— 0 条 Swift 警告。
+- **测试全绿之后才抓出并修掉的真 Bug：3 个** —— 状态机 · 音频。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 状态机允许 paused → listening，却缺少 paused → interrupted；MockPCMGenerator.reset() 重置了相位却漏了噪声状态；已取消的令牌仍会被 mock 引擎执行。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Swift/UIKit 套件合计 2,133 项测试、45 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本套件自身的技术边界已在上文「如实划界」一节列出**（`AVAudioSessionManager` 只过编译；演示工程不在 CI 编译；部分素材是示意图；Debug 模拟器基准）。
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权、架构图与截图；完整 Swift 包源码（23 个 Swift 文件）、237 项 XCTest 套件（12 个测试文件）与 `Examples/VoiceSessionDemo` 都在付费压缩包里。本仓没有任何 `.swift` 文件。
+- **技术栈：** 纯 Swift / UIKit，iOS 15+，Swift 5.9+；零第三方依赖、零 SwiftUI。
+- **它是会话引擎 + UIKit 层，不是语音识别器：** 实现 `VoiceEngine` 接 STT 的局部/最终结果与 TTS 播放电平/结束事件；`MockVoiceEngine` + `MockPCMGenerator` 离线覆盖测试与演示。
+- **只有模拟器数字：** 所有测试与 `XCTMetric` 数据都产自 iOS 模拟器（CI 机器的 Debug `-Onone` 构建），不是真机数据。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是 Swift 包源码（23 个 Swift 文件）、237 项 XCTest 套件（12 个测试文件）、`Examples/VoiceSessionDemo`（8 个 Swift 源文件，自带 Xcode 工程）、中英文 README、`CHANGELOG.md` 与商业授权。本仓库展示的是 README、架构图与截图 —— 没有源码。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的自营 App 或为客户构建的 App，可修改并以编译后的闭源 App 发布；不得转售或再分发源码。完整条款见 `LICENSE.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Swift/UIKit 10-in-1 全家桶](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit-bundle)：十款一起 **$19.90**（单买合计 $29.00，立省 $9.10 / 31% · 2,133 项测试：2,130 通过、3 跳过、0 失败、0 警告 · 30 天退款）。
+
 ## 获取
 
 完整源码、测试套件与演示 App 在 Gumroad 上，一次买断，商业授权：
 
 **[VoiceSessionKit for iOS — Real-Time Voice Session Engine + UIKit](https://stephencolor.gumroad.com/l/swift-voice-session-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-voice-session-kit)** —— **$2.90**
 
-**Codester** 条目（$15）正在准备人工提交中，上线后在此补上真实链接。商业授权，30 天退款保证。
+商业授权，30 天退款保证。
 
 ## 同系列套件
 
